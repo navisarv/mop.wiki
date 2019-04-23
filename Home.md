@@ -9,7 +9,7 @@
 * [4. Configuration](#4-configuration)
 ## 1. License
 
-See the [LICENSE](../LICENSE.md) file for license rights and limitations (AGPL-3.0).
+See the [LICENSE](../blob/master/LICENSE.md) file for license rights and limitations (AGPL-3.0).
 
 ## 2. Overview
 
