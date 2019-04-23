@@ -6,8 +6,7 @@
 * [1. License](#1-license)
 * [2. Overview](#2-overview)
 * [3. Usage](#3-usage)
-* [4. Configuration](#4-configuration)
-* [5. Example](#5-example)
+* [4. Example](#4-example)
 ## 1. License
 
 See the [LICENSE](../blob/master/LICENSE) file for license rights and limitations (AGPL-3.0).
@@ -45,7 +44,7 @@ apply plugin: 'mop-gradle'
 compile('com.github.navisarv:mop-appliance:1.0.0')
 ```
 
-## 5. Example
+## 4. Example
 
 Consider below mapping code:
 ```java
