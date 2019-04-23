@@ -13,7 +13,7 @@ See the [LICENSE](../blob/master/LICENSE) file for license rights and limitation
 
 ## 2. Overview
 
-This is a javac plugin which can easily be plugged-in during compile process by just adding vm argument `-Xplugin:MOP` so that we just write mapping coding without any more `null` checks and instance creations and this plugin will take care adding null checks, instance creation statements in generated class file.
+This is a javac plugin which can easily be plugged-in with Java compiler by adding vm argument `-Xplugin:MOP` so that we can write mapping code without any more `null` checks and instance creations and this plugin will take care adding null checks, instance creation statements during bytecode generation.
 
 ## 3. Usage
 In java source code, the mapping methods can be annotated as below so that this plugin will modify byte code of those methods during gradle task `:compileJavaClasses`.
