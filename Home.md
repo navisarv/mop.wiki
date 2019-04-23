@@ -18,3 +18,20 @@ This is a javac plugin which can easily be plugged-in during compile process by 
 ## 3. Usage
 
 Your *Gradle* project can be configured to fetch current plugin from the sources below:
+##### _build.gradle_ 
+```groovy
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies{
+    classpath('com.github.navisarv:mop-gradle:1.0.1')
+    }
+}
+... ... ...
+... ... ...
+apply plugin: 'mop-gradle'
+```
+##### dependencies.gradle
+```groovy
+compile('com.github.navisarv:mop-appliance:1.0.0')
