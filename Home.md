@@ -13,8 +13,7 @@ See the [LICENSE](LICENSE.md) file for license rights and limitations (AGPL-3.0)
 
 ## 2. Overview
 
-This is a javac plugin which can easily be plugged-in during compile process like `-Xplugin:MOP` . 
-it will reduce lot of boilerplate coding done while implementing manual model mappings.  
+This is a javac plugin which can easily be plugged-in during compile process by just adding vm argument `-Xplugin:MOP` so that we just write mapping coding without any more `null` checks and instance creations and this plugin will take care adding null checks, instance creation statements in generated class file.
 
 ## 3. Usage
 
