@@ -9,7 +9,7 @@
 * [4. Example](#4-example)
 ## 1. License
 
-See the [LICENSE](../blob/master/LICENSE) file for license rights and limitations (AGPL-3.0).
+See the [LICENSE](../blob/master/LICENSE) file for license rights and limitations (MIT).
 
 ## 2. Overview
 
@@ -18,11 +18,7 @@ This is a javac plugin which can easily be plugged-in with Java compiler by addi
 ## 3. Usage
 In java source code, the mapping methods can be annotated as below so that this plugin will modify byte code of those methods during gradle task `:compileJavaClasses`.
 ```java
-@MethodInstrument(type=MethodInstrumentType.MAPPING)
-```
-or if want to add only null check without instance creation statements , then we can annotate methods as below.
-```java
-@MethodInstrument(type=MethodInstrumentType.NULL_FREE)
+@InstrumentMOP
 ```
 Your *Gradle* project can be configured to use this plugin as below:
 ##### _build.gradle_ 
@@ -32,7 +28,7 @@ buildscript {
         mavenCentral()
     }
     dependencies{
-    classpath('com.github.navisarv:mop-gradle:1.0.1')
+    classpath('com.github.navisarv:mop-gradle:1.0.3+')
     }
 }
 ... ... ...
@@ -41,14 +37,15 @@ apply plugin: 'mop-gradle'
 ```
 ##### dependencies.gradle
 ```groovy
-compile('com.github.navisarv:mop-appliance:1.0.0')
+compile('com.github.navisarv:mop-javac:1.0.3+')
+compile('com.github.navisarv:mop-appliance:1.0.1+')
 ```
 
 ## 4. Example
 
 Consider below mapping code:
 ```java
-@MethodInstrument(type=MethodInstrumentType.MAPPING)
+@InstrumentMOP
 public Employee mapEmployee(Employee emp) {
 	Employee rEmp = null;
 	rEmp.getAddress().getZip().setZip5(emp.getAddress().getZip().getZip5());
@@ -57,7 +54,7 @@ public Employee mapEmployee(Employee emp) {
 ```
 This plugin modifies resulting bytecode as the source code looks like below:
 ```java
-@MethodInstrument(type = MethodInstrumentType.MAPPING)
+@InstrumentMOP
 public Employee mapEmployee(Employee emp) {
 	Employee rEmp = null;
 	if (emp != null && (emp.getAddress() != null
