@@ -58,9 +58,9 @@ This plugin modifies resulting bytecode as the source code looks like below:
 public Employee mapEmployee(Employee emp) {
 	Employee rEmp = null;
 	if (emp != null && (emp.getAddress() != null
-		&& (emp.getAddress().getZip() != null && emp.getAddress().getZip().getZip5() != null))) {
-	boolean initFieldSts315607881988100 = true;
-	if (rEmp == null) {
+		&& (emp.getAddress().getZip() != null 
+                && emp.getAddress().getZip().getZip5() != null))) {
+	 if (rEmp == null) {
 	    rEmp = this.new Employee();
 	 }
 	 if (rEmp.getAddress() == null) {
@@ -69,9 +69,7 @@ public Employee mapEmployee(Employee emp) {
 	 if (rEmp.getAddress().getZip() == null) {
 	     com.github.navisarv.mop.appliance.util.ReflUtil.initField(this, rEmp.getAddress(), "getZip");
 	 }
-	 if (initFieldSts315607881988100 == true) {
-	     rEmp.getAddress().getZip().setZip5(emp.getAddress().getZip().getZip5());
-	 }
+	 rEmp.getAddress().getZip().setZip5(emp.getAddress().getZip().getZip5());
 	}
 	return rEmp;
 }
